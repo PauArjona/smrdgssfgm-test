@@ -34,7 +34,8 @@ This is a PHP implementation of a Vending Machine using **Hexagonal Architecture
    - `INSERT 0.05`, `INSERT 0.10`, `INSERT 0.25`, `INSERT 1` - Insert money
    - `GET WATER`, `GET JUICE`, `GET SODA` - Buy item
    - `RETURN-COIN` - Get money back
-   - `SERVICE` - Enter service mode
+   - `BALANCE` - Show current balance
+   - `SERVICE <pin>` - Enter service mode (PIN: 1234)
    - `HELP` - Show manual
    - `EXIT` - Close program
 
@@ -47,47 +48,6 @@ This is a PHP implementation of a Vending Machine using **Hexagonal Architecture
    - `EXIT` - Close program
 
 4. **Run Tests:**
-   ```bash
-   docker compose exec app vendor/bin/phpunit
-   ```
-5. **Start the environment:**
-
-   ```bash
-   docker compose up -d --build
-   ```
-
-6. **Install dependencies:**
-
-   ```bash
-   docker compose exec app composer install
-   ```
-
-7. **Run the Vending Machine (CLI):**
-
-   ```bash
-   docker compose exec app php console.php
-   ```
-
-   Once inside, you can type commands like:
-
-   **Normal Mode (User):**
-
-   - `INSERT 0.05`, `INSERT 0.10`, `INSERT 0.25`, `INSERT 1` - Insert money
-   - `GET WATER`, `GET JUICE`, `GET SODA` - Buy item
-   - `RETURN-COIN` - Get money back
-   - `SERVICE` - Enter service mode
-   - `HELP` - Show manual
-   - `EXIT` - Close program
-
-   **Service Mode (Administrator):**
-
-   - `STOCK <item> <quantity>` - Add inventory (e.g., `STOCK WATER 50`)
-   - `COINS <value> <quantity>` - Add coins to cash register (e.g., `COINS 0.25 100`)
-   - `EXIT-SERVICE` - Return to normal mode
-   - `HELP` - Show service mode manual
-   - `EXIT` - Close program
-
-8. **Run Tests:**
    ```bash
    docker compose exec app vendor/bin/phpunit
    ```
