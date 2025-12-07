@@ -102,6 +102,11 @@ class CommandLoop
 
     private function parseCommandName(string $input): string
     {
+        // Handle hyphen format (e.g., "GET-SODA") as specified in examples
+        if (str_starts_with($input, 'GET-')) {
+            return 'GET';
+        }
+        
         $parts = explode(' ', $input);
         return $parts[0] ?? '';
     }

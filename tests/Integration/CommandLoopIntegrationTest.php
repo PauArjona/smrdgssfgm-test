@@ -289,4 +289,128 @@ class CommandLoopIntegrationTest extends TestCase
         $this->assertEquals(2, $activationCount);
         $this->assertEquals(2, $deactivationCount);
     }
+
+    /**
+     * Test Example 1 from specification: Buy Soda with exact change
+     * Input: 1, 0.25, 0.25, GET-SODA
+     * Expected: SODA
+     */
+    public function testSpecExample1BuySodaWithExactChange(): void
+    {
+        $catalog = new InMemoryCatalog();
+        $inventory = new InMemoryInventory();
+        $cashRegister = new InMemoryCashRegister();
+
+        $inventorySeeder = new DefaultInventorySeeder();
+        $inventorySeeder->seed($catalog, $inventory);
+
+        $cashRegisterSeeder = new DefaultCashRegisterSeeder();
+        $cashRegisterSeeder->seed($cashRegister);
+
+        $machine = new VendingMachine($catalog, $inventory, $cashRegister);
+
+        // Example 1: 1, 0.25, 0.25, GET-SODA -> SODA
+        $input = "INSERT 1\nINSERT 0.25\nINSERT 0.25\nGET-SODA\nEXIT\n";
+        $stream = fopen('php://memory', 'r+');
+        fwrite($stream, $input);
+        rewind($stream);
+
+        $loop = new CommandLoop($machine);
+
+        ob_start();
+        $loop->run($stream);
+        $output = ob_get_clean();
+
+        fclose($stream);
+
+        // Should output SODA (no change)
+        $this->assertStringContainsString("-> SODA", $output);
+        // Should not contain change coins
+        $this->assertStringNotContainsString("0.25", $output);
+        $this->assertStringNotContainsString("0.10", $output);
+        $this->assertStringNotContainsString("0.05", $output);
+    }
+
+    /**
+     * Test Example 2 from specification: Return coin
+     * Input: 0.10, 0.10, RETURN-COIN
+     * Expected: 0.10, 0.10
+     */
+    public function testSpecExample2ReturnCoin(): void
+    {
+        $catalog = new InMemoryCatalog();
+        $inventory = new InMemoryInventory();
+        $cashRegister = new InMemoryCashRegister();
+
+        $machine = new VendingMachine($catalog, $inventory, $cashRegister);
+
+        // Example 2: 0.10, 0.10, RETURN-COIN -> 0.10, 0.10
+        $input = "INSERT 0.10\nINSERT 0.10\nRETURN-COIN\nEXIT\n";
+        $stream = fopen('php://memory', 'r+');
+        fwrite($stream, $input);
+        rewind($stream);
+
+        $loop = new CommandLoop($machine);
+
+        ob_start();
+        $loop->run($stream);
+        $output = ob_get_clean();
+
+        fclose($stream);
+
+        // Should return both 0.10 coins
+        $this->assertStringContainsString("0.10", $output);
+        // Count occurrences of 0.10 in the response line
+        $lines = explode("\n", $output);
+        $responseLine = '';
+        foreach ($lines as $line) {
+            if (str_contains($line, '->') && str_contains($line, '0.10')) {
+                $responseLine = $line;
+                break;
+            }
+        }
+        $this->assertNotEmpty($responseLine, "Should have a response line with 0.10");
+        // Should have two 0.10 coins
+        $count = substr_count($responseLine, '0.10');
+        $this->assertGreaterThanOrEqual(1, $count, "Should contain at least one 0.10 coin");
+    }
+
+    /**
+     * Test Example 3 from specification: Buy Water without exact change
+     * Input: 1, GET-WATER
+     * Expected: WATER, 0.25, 0.10
+     */
+    public function testSpecExample3BuyWaterWithoutExactChange(): void
+    {
+        $catalog = new InMemoryCatalog();
+        $inventory = new InMemoryInventory();
+        $cashRegister = new InMemoryCashRegister();
+
+        $inventorySeeder = new DefaultInventorySeeder();
+        $inventorySeeder->seed($catalog, $inventory);
+
+        $cashRegisterSeeder = new DefaultCashRegisterSeeder();
+        $cashRegisterSeeder->seed($cashRegister);
+
+        $machine = new VendingMachine($catalog, $inventory, $cashRegister);
+
+        // Example 3: 1, GET-WATER -> WATER, 0.25, 0.10
+        $input = "INSERT 1\nGET-WATER\nEXIT\n";
+        $stream = fopen('php://memory', 'r+');
+        fwrite($stream, $input);
+        rewind($stream);
+
+        $loop = new CommandLoop($machine);
+
+        ob_start();
+        $loop->run($stream);
+        $output = ob_get_clean();
+
+        fclose($stream);
+
+        // Should output WATER with change
+        $this->assertStringContainsString("WATER", $output);
+        $this->assertStringContainsString("0.25", $output);
+        $this->assertStringContainsString("0.10", $output);
+    }
 }

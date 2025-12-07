@@ -32,7 +32,7 @@ This is a PHP implementation of a Vending Machine using **Hexagonal Architecture
    **Normal Mode (User):**
 
    - `INSERT 0.05`, `INSERT 0.10`, `INSERT 0.25`, `INSERT 1` - Insert money
-   - `GET WATER`, `GET JUICE`, `GET SODA` - Buy item
+   - `GET WATER`, `GET JUICE`, `GET SODA` or `GET-WATER`, `GET-JUICE`, `GET-SODA` - Buy item
    - `RETURN-COIN` - Get money back
    - `BALANCE` - Show current balance
    - `SERVICE <pin>` - Enter service mode (PIN: 1234)

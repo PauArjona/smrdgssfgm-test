@@ -61,7 +61,7 @@ class BuyItemCommandTest extends TestCase
         $command = new BuyItemCommand();
         $response = $command->execute('GET', $vendingMachine);
 
-        $this->assertEquals("Please specify an item name (e.g. GET WATER)", $response);
+        $this->assertEquals("Please specify an item name (e.g. GET WATER or GET-WATER)", $response);
     }
 
     public function testExecutePropagatesExceptions(): void
