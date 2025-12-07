@@ -149,7 +149,7 @@ class CommandLoopIntegrationTest extends TestCase
         $machine = new VendingMachine($catalog, $inventory, $cashRegister);
 
         // Simulate: Enter service mode, add stock, add coins, exit service mode
-        $input = "SERVICE\nSTOCK WATER 50\nCOINS 0.25 100\nEXIT-SERVICE\nEXIT\n";
+        $input = "SERVICE 1234\nSTOCK WATER 50\nCOINS 0.25 100\nEXIT-SERVICE\nEXIT\n";
         $stream = fopen('php://memory', 'r+');
         fwrite($stream, $input);
         rewind($stream);
@@ -178,7 +178,7 @@ class CommandLoopIntegrationTest extends TestCase
         $machine = new VendingMachine($catalog, $inventory, $cashRegister);
 
         // Try to use INSERT, GET, RETURN-COIN in service mode
-        $input = "SERVICE\nINSERT 1\nGET WATER\nRETURN-COIN\nEXIT\n";
+        $input = "SERVICE 1234\nINSERT 1\nGET WATER\nRETURN-COIN\nEXIT\n";
         $stream = fopen('php://memory', 'r+');
         fwrite($stream, $input);
         rewind($stream);
@@ -232,7 +232,7 @@ class CommandLoopIntegrationTest extends TestCase
 
         $machine = new VendingMachine($catalog, $inventory, $cashRegister);
 
-        $input = "SERVICE\nHELP\nEXIT\n";
+        $input = "SERVICE 1234\nHELP\nEXIT\n";
         $stream = fopen('php://memory', 'r+');
         fwrite($stream, $input);
         rewind($stream);
@@ -267,7 +267,7 @@ class CommandLoopIntegrationTest extends TestCase
         $machine = new VendingMachine($catalog, $inventory, $cashRegister);
 
         // Enter service, add stock, exit, enter again, add more stock
-        $input = "SERVICE\nSTOCK WATER 10\nEXIT-SERVICE\nSERVICE\nSTOCK JUICE 20\nEXIT-SERVICE\nEXIT\n";
+        $input = "SERVICE 1234\nSTOCK WATER 10\nEXIT-SERVICE\nSERVICE 1234\nSTOCK JUICE 20\nEXIT-SERVICE\nEXIT\n";
         $stream = fopen('php://memory', 'r+');
         fwrite($stream, $input);
         rewind($stream);

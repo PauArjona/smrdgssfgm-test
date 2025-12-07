@@ -22,7 +22,7 @@ class HelpCommand implements ConsoleCommand
             "  GET <item_name>   - Buy an item (Water, Juice, Soda)\n" .
             "  RETURN-COIN       - Return inserted coins\n" .
             "  BALANCE           - Show current balance\n" .
-            "  SERVICE           - Enter service mode\n" .
+            "  SERVICE <pin>     - Enter service mode (requires PIN)\n" .
             "  HELP              - Show this manual\n" .
             "  EXIT              - Exit the application";
     }

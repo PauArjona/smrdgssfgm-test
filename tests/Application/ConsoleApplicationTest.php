@@ -114,7 +114,7 @@ class ConsoleApplicationTest extends TestCase
 
     public function testConsoleScriptServiceModeFlow(): void
     {
-        $input = "SERVICE\nSTOCK WATER 50\nCOINS 0.25 100\nEXIT-SERVICE\nEXIT\n";
+        $input = "SERVICE 1234\nSTOCK WATER 50\nCOINS 0.25 100\nEXIT-SERVICE\nEXIT\n";
 
         $process = new Process(
             ['php', 'console.php'],
