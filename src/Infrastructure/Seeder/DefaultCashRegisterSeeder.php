@@ -10,9 +10,18 @@ class DefaultCashRegisterSeeder
 {
     public function seed(CashRegister $cashRegister): void
     {
-        $cashRegister->addCoin(new Coin(CoinType::FIVE_CENTS), 20);
-        $cashRegister->addCoin(new Coin(CoinType::TEN_CENTS), 20);
-        $cashRegister->addCoin(new Coin(CoinType::TWENTY_FIVE_CENTS), 20);
-        $cashRegister->addCoin(new Coin(CoinType::ONE_EURO), 5);
+        foreach ($this->getCoins() as $coinData) {
+            $cashRegister->addCoin($coinData['coin'], $coinData['count']);
+        }
+    }
+
+    public function getCoins(): array
+    {
+        return [
+            ['coin' => new Coin(CoinType::FIVE_CENTS), 'count' => 20],
+            ['coin' => new Coin(CoinType::TEN_CENTS), 'count' => 20],
+            ['coin' => new Coin(CoinType::TWENTY_FIVE_CENTS), 'count' => 20],
+            ['coin' => new Coin(CoinType::ONE_EURO), 'count' => 5],
+        ];
     }
 }

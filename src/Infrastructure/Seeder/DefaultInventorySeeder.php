@@ -11,15 +11,18 @@ class DefaultInventorySeeder
 {
     public function seed(Catalog $catalog, Inventory $inventory): void
     {
-        $items = [
-            new Item(ItemName::WATER->value, 65),
-            new Item(ItemName::JUICE->value, 100),
-            new Item(ItemName::SODA->value, 150),
-        ];
-
-        foreach ($items as $item) {
-            $catalog->addItem($item);
-            $inventory->addStock($item->name, 10);
+        foreach ($this->getItems() as $itemData) {
+            $catalog->addItem($itemData['item']);
+            $inventory->addStock($itemData['item']->name, $itemData['count']);
         }
+    }
+
+    public function getItems(): array
+    {
+        return [
+            ['item' => new Item(ItemName::WATER->value, 65), 'count' => 10],
+            ['item' => new Item(ItemName::JUICE->value, 100), 'count' => 10],
+            ['item' => new Item(ItemName::SODA->value, 150), 'count' => 10],
+        ];
     }
 }
