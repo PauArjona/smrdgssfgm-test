@@ -17,15 +17,14 @@ class HelpCommand implements ConsoleCommand
 
     private function getNormalModeHelp(): string
     {
-        $output = "Available commands (Normal mode):\n";
-        $output .= "  INSERT <amount>   - Insert a coin (0.05, 0.10, 0.25, 1.00)\n";
-        $output .= "  GET <item_name>   - Buy an item (Water, Juice, Soda)\n";
-        $output .= "  RETURN-COIN       - Return inserted coins\n";
-        $output .= "  SERVICE           - Enter service mode\n";
-        $output .= "  HELP              - Show this manual\n";
-        $output .= "  EXIT              - Exit the application";
-
-        return $output;
+        return "Available commands (Normal mode):\n" .
+            "  INSERT <amount>   - Insert a coin (0.05, 0.10, 0.25, 1.00)\n" .
+            "  GET <item_name>   - Buy an item (Water, Juice, Soda)\n" .
+            "  RETURN-COIN       - Return inserted coins\n" .
+            "  BALANCE           - Show current balance\n" .
+            "  SERVICE           - Enter service mode\n" .
+            "  HELP              - Show this manual\n" .
+            "  EXIT              - Exit the application";
     }
 
     private function getServiceModeHelp(): string
