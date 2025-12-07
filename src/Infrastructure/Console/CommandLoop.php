@@ -23,14 +23,18 @@ class CommandLoop
         private VendingMachine $vendingMachine
     ) {
         $this->commands = [
+            // NORMAL COMMANDS
             CommandName::INSERT->value => new InsertCoinCommand(),
             CommandName::GET->value => new BuyItemCommand(),
             CommandName::RETURN_COIN->value => new ReturnCoinCommand(),
-            CommandName::SERVICE->value => new EnterServiceModeCommand(),
-            CommandName::HELP->value => new HelpCommand(),
+            // SERVICE COMMANDS
             CommandName::STOCK->value => new AddStockCommand(),
             CommandName::COINS->value => new AddCoinsCommand(),
+            // CHANGE MODE COMMANDS
+            CommandName::SERVICE->value => new EnterServiceModeCommand(),
             CommandName::EXIT_SERVICE->value => new ExitServiceCommand(),
+            // HELP COMMAND
+            CommandName::HELP->value => new HelpCommand(),
         ];
     }
 
@@ -106,17 +110,17 @@ class CommandLoop
         $enumCase = CommandName::tryFrom($commandName);
 
         return match ($enumCase) {
-                // NORMAL COMMANDS
+            // NORMAL COMMANDS
             CommandName::INSERT => $this->commands[CommandName::INSERT->value],
             CommandName::GET => $this->commands[CommandName::GET->value],
             CommandName::RETURN_COIN => $this->commands[CommandName::RETURN_COIN->value],
-                // SERVICE COMMANDS
+            // SERVICE COMMANDS
             CommandName::STOCK => $this->commands[CommandName::STOCK->value],
             CommandName::COINS => $this->commands[CommandName::COINS->value],
-                // CHANGE MODE COMMANDS
+            // CHANGE MODE COMMANDS
             CommandName::SERVICE => $this->commands[CommandName::SERVICE->value],
             CommandName::EXIT_SERVICE => $this->commands[CommandName::EXIT_SERVICE->value],
-                // HELP COMMAND
+            // HELP COMMAND
             CommandName::HELP => $this->commands[CommandName::HELP->value],
             default => null,
         };

@@ -23,7 +23,7 @@ class ConsoleApplicationTest extends TestCase
 
         $this->assertTrue($process->isSuccessful(), "Process failed with: " . $process->getErrorOutput());
         $this->assertStringContainsString("VENDING MACHINE APPLICATION", $process->getOutput());
-        $this->assertStringContainsString("Available commands:", $process->getOutput());
+        $this->assertStringContainsString("Available commands (Normal mode):", $process->getOutput());
     }
 
     public function testConsoleScriptBuyItemFlow(): void
@@ -110,5 +110,49 @@ class ConsoleApplicationTest extends TestCase
         $output = $process->getOutput();
 
         $this->assertStringContainsString("Unknown command", $output);
+    }
+
+    public function testConsoleScriptServiceModeFlow(): void
+    {
+        $input = "SERVICE\nSTOCK WATER 50\nCOINS 0.25 100\nEXIT-SERVICE\nEXIT\n";
+
+        $process = new Process(
+            ['php', 'console.php'],
+            getcwd(),
+            null,
+            $input,
+            10
+        );
+
+        $process->run();
+
+        $this->assertTrue($process->isSuccessful());
+        $output = $process->getOutput();
+
+        $this->assertStringContainsString("Service mode activated", $output);
+        $this->assertStringContainsString("Added 50 units of WATER to inventory", $output);
+        $this->assertStringContainsString("Added 100 coins of 0.25€ to cash register", $output);
+        $this->assertStringContainsString("Service mode deactivated", $output);
+    }
+
+    public function testConsoleScriptCannotUseServiceCommandsInNormalMode(): void
+    {
+        $input = "STOCK WATER 10\nEXIT\n";
+
+        $process = new Process(
+            ['php', 'console.php'],
+            getcwd(),
+            null,
+            $input,
+            10
+        );
+
+        $process->run();
+
+        $this->assertTrue($process->isSuccessful());
+        $output = $process->getOutput();
+
+        $this->assertStringContainsString("Error:", $output);
+        $this->assertStringContainsString("Stock management only available in Service mode", $output);
     }
 }
