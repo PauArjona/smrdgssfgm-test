@@ -8,6 +8,7 @@ use VendingMachine\Domain\ValueObject\Coin;
 class AddCoinsCommand implements ConsoleCommand
 {
     use CoinValidator;
+    use QuantityValidator;
 
     public function execute(string $input, VendingMachine $machine): ?string
     {
@@ -21,8 +22,9 @@ class AddCoinsCommand implements ConsoleCommand
         $value = $parts[1];
         $quantity = $parts[2];
 
-        if (!is_numeric($quantity) || (int) $quantity <= 0) {
-            return "Invalid quantity. Must be a positive number.";
+        $error = $this->validateQuantity($quantity);
+        if ($error) {
+            return $error;
         }
 
         $coin = Coin::fromFloat((float) $value);
