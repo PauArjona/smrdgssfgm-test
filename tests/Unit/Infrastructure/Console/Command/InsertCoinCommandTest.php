@@ -54,7 +54,7 @@ class InsertCoinCommandTest extends TestCase
         $command = new InsertCoinCommand();
         $response = $command->execute('INSERT 0.33', $vendingMachine);
 
-        $this->assertEquals("Invalid coin. Accepted: 0.05, 0.10, 0.25, 1.00", $response);
+        $this->assertEquals("Invalid coin value. Valid values: 0.05, 0.10, 0.25, 1.00", $response);
     }
 
     public function testExecuteWithoutAmount(): void

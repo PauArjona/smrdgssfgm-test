@@ -7,6 +7,8 @@ use VendingMachine\Domain\ValueObject\Coin;
 
 class InsertCoinCommand implements ConsoleCommand
 {
+    use CoinValidator;
+
     public function execute(string $input, VendingMachine $machine): ?string
     {
         // Input format: INSERT <amount> (e.g. INSERT 0.25)
@@ -16,18 +18,14 @@ class InsertCoinCommand implements ConsoleCommand
         }
 
         $amount = $parts[1];
+        $coin = Coin::fromFloat((float) $amount);
 
-        try {
-            $coin = Coin::fromFloat((float) $amount);
-
-            if (!$coin) {
-                throw new \InvalidArgumentException();
-            }
-
-            $machine->insertCoin($coin);
-            return "Current amount: " . number_format($machine->getInsertedAmount(), 2) . "€";
-        } catch (\InvalidArgumentException $e) {
-            return "Invalid coin. Accepted: 0.05, 0.10, 0.25, 1.00";
+        $error = $this->validateCoin($coin);
+        if ($error) {
+            return $error;
         }
+
+        $machine->insertCoin($coin);
+        return "Current amount: " . number_format($machine->getInsertedAmount(), 2) . "€";
     }
 }
