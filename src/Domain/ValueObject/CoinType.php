@@ -15,4 +15,9 @@ enum CoinType: int
 
         return $cases;
     }
+
+    public static function getAsStringValues(): array
+    {
+        return array_map(fn(self $coin) => number_format($coin->value / 100, 2), self::cases());
+    }
 }
