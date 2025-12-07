@@ -2,6 +2,7 @@
 
 namespace VendingMachine\Domain\Model;
 
+use VendingMachine\Domain\Dictionary\OperationalMode;
 use VendingMachine\Domain\Port\Catalog;
 use VendingMachine\Domain\Port\Inventory;
 use VendingMachine\Domain\Port\CashRegister;
@@ -11,6 +12,7 @@ use VendingMachine\Domain\ValueObject\Item;
 class VendingMachine
 {
     private array $insertedCoins = [];
+    private OperationalMode $mode = OperationalMode::NORMAL;
 
     public function __construct(
         private Catalog $catalog,
@@ -21,6 +23,10 @@ class VendingMachine
 
     public function insertCoin(Coin $coin): void
     {
+        if ($this->isInServiceMode()) {
+            throw new \RuntimeException("Cannot insert coins in Service mode");
+        }
+
         $this->insertedCoins[] = $coin;
     }
 
@@ -38,6 +44,10 @@ class VendingMachine
      */
     public function returnCoins(): array
     {
+        if ($this->isInServiceMode()) {
+            throw new \RuntimeException("Cannot return coins in Service mode");
+        }
+
         $coins = $this->insertedCoins;
         $this->insertedCoins = [];
         return $coins;
@@ -46,6 +56,10 @@ class VendingMachine
 
     public function buyItem(string $itemName): array
     {
+        if ($this->isInServiceMode()) {
+            throw new \RuntimeException("Cannot buy items in Service mode");
+        }
+
         $item = $this->catalog->findItem($itemName);
 
         if (!$item) {
@@ -105,5 +119,51 @@ class VendingMachine
             // $coinData = ['coin' => Coin, 'count' => int]
             $this->cashRegister->addCoin($coinData['coin'], $coinData['count']);
         }
+    }
+
+    public function enterServiceMode(): void
+    {
+        $this->mode = OperationalMode::SERVICE;
+    }
+
+    public function exitServiceMode(): void
+    {
+        $this->mode = OperationalMode::NORMAL;
+    }
+
+    public function isInServiceMode(): bool
+    {
+        return $this->mode === OperationalMode::SERVICE;
+    }
+
+    public function isInNormalMode(): bool
+    {
+        return $this->mode === OperationalMode::NORMAL;
+    }
+
+    public function addStock(string $itemName, int $quantity): void
+    {
+        if ($this->isInNormalMode()) {
+            throw new \RuntimeException("Stock management only available in Service mode");
+        }
+
+        if ($quantity <= 0) {
+            throw new \RuntimeException("Quantity must be positive");
+        }
+
+        $this->inventory->addStock($itemName, $quantity);
+    }
+
+    public function addCoins(Coin $coin, int $quantity): void
+    {
+        if ($this->isInNormalMode()) {
+            throw new \RuntimeException("Coin management only available in Service mode");
+        }
+
+        if ($quantity <= 0) {
+            throw new \RuntimeException("Quantity must be positive");
+        }
+
+        $this->cashRegister->addCoin($coin, $quantity);
     }
 }

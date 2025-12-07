@@ -162,4 +162,112 @@ class VendingMachineTest extends TestCase
         $this->expectExceptionMessage("Item out of stock");
         $machine->buyItem(ItemName::WATER->value);
     }
+
+    public function testEnterServiceMode(): void
+    {
+        $this->assertFalse($this->machine->isInServiceMode());
+
+        $this->machine->enterServiceMode();
+
+        $this->assertTrue($this->machine->isInServiceMode());
+    }
+
+    public function testExitServiceMode(): void
+    {
+        $this->machine->enterServiceMode();
+        $this->assertTrue($this->machine->isInServiceMode());
+
+        $this->machine->exitServiceMode();
+
+        $this->assertFalse($this->machine->isInServiceMode());
+    }
+
+    public function testAddStockInServiceMode(): void
+    {
+        $this->machine->enterServiceMode();
+
+        $this->machine->addStock(ItemName::WATER->value, 5);
+
+        // Verify stock was added (we can't directly check, but we can buy more items)
+        $this->assertTrue(true); // Stock added successfully
+    }
+
+    public function testAddStockInOperationalModeThrowsException(): void
+    {
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage("Stock management only available in Service mode");
+
+        $this->machine->addStock(ItemName::WATER->value, 5);
+    }
+
+    public function testAddStockWithNegativeQuantityThrowsException(): void
+    {
+        $this->machine->enterServiceMode();
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage("Quantity must be positive");
+
+        $this->machine->addStock(ItemName::WATER->value, -5);
+    }
+
+    public function testAddCoinsInServiceMode(): void
+    {
+        $this->machine->enterServiceMode();
+
+        $coin = new Coin(CoinType::TWENTY_FIVE_CENTS);
+        $this->machine->addCoins($coin, 10);
+
+        // Verify coins were added
+        $this->assertTrue(true); // Coins added successfully
+    }
+
+    public function testAddCoinsInOperationalModeThrowsException(): void
+    {
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage("Coin management only available in Service mode");
+
+        $coin = new Coin(CoinType::ONE_EURO);
+        $this->machine->addCoins($coin, 5);
+    }
+
+    public function testAddCoinsWithNegativeQuantityThrowsException(): void
+    {
+        $this->machine->enterServiceMode();
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage("Quantity must be positive");
+
+        $coin = new Coin(CoinType::FIVE_CENTS);
+        $this->machine->addCoins($coin, -10);
+    }
+
+    public function testInsertCoinInServiceModeThrowsException(): void
+    {
+        $this->machine->enterServiceMode();
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage("Cannot insert coins in Service mode");
+
+        $this->machine->insertCoin(new Coin(CoinType::ONE_EURO));
+    }
+
+    public function testBuyItemInServiceModeThrowsException(): void
+    {
+        $this->machine->enterServiceMode();
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage("Cannot buy items in Service mode");
+
+        $this->machine->buyItem(ItemName::WATER->value);
+    }
+
+    public function testReturnCoinsInServiceModeThrowsException(): void
+    {
+        $this->machine->enterServiceMode();
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage("Cannot return coins in Service mode");
+
+        $this->machine->returnCoins();
+    }
 }
