@@ -9,4 +9,7 @@ enum CommandName: string
     case RETURN_COIN = 'RETURN-COIN';
     case SERVICE = 'SERVICE';
     case HELP = 'HELP';
+    case STOCK = 'STOCK';
+    case COINS = 'COINS';
+    case EXIT_SERVICE = 'EXIT-SERVICE';
 }
