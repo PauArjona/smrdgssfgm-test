@@ -33,8 +33,7 @@ class InMemoryCashRegister implements CashRegister
         $change = [];
         $remaining = $amountInCents;
 
-        $availableCoinTypes = CoinType::cases();
-        usort($availableCoinTypes, fn(CoinType $a, CoinType $b) => $b->value <=> $a->value);
+        $availableCoinTypes = CoinType::casesSortedByValueDesc();
 
         $tempCoins = $this->coins;
 
