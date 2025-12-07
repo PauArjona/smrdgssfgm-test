@@ -4,10 +4,12 @@ namespace VendingMachine\Infrastructure\Console\Command;
 
 use VendingMachine\Domain\Model\VendingMachine;
 
-class ServiceCommand implements ConsoleCommand
+class EnterServiceModeCommand implements ConsoleCommand
 {
     public function execute(string $input, VendingMachine $machine): ?string
     {
-        return "SERVICE-MODE-NOT-IMPLEMENTED-YET";
+        $machine->enterServiceMode();
+
+        return "Service mode activated. Use STOCK and COINS commands.";
     }
 }
