@@ -36,6 +36,6 @@ class ReturnCoinCommandTest extends TestCase
         $command = new ReturnCoinCommand();
         $response = $command->execute('RETURN-COIN', $vendingMachine);
 
-        $this->assertEquals("", $response);
+        $this->assertEquals("No coins to return", $response);
     }
 }

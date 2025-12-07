@@ -12,6 +12,11 @@ class ReturnCoinCommand implements ConsoleCommand
     public function execute(string $input, VendingMachine $machine): ?string
     {
         $coins = $machine->returnCoins();
+
+        if (empty($coins)) {
+            return "No coins to return";
+        }
+
         return $this->formatCoins($coins);
     }
 }
