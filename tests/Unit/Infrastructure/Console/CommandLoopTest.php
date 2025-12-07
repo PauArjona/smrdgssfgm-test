@@ -26,7 +26,7 @@ class CommandLoopTest extends TestCase
         $output = ob_get_clean();
 
         // Assertions
-        $this->assertStringContainsString("Available commands:", $output); // HELP output
+        $this->assertStringContainsString("Available commands (Normal mode):", $output); // HELP output
         $this->assertStringContainsString("Unknown command", $output);     // UNKNOWN output
         $this->assertStringContainsString("Type 'EXIT' to quit.", $output); // Welcome message
     }

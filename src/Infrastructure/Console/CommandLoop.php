@@ -3,12 +3,15 @@
 namespace VendingMachine\Infrastructure\Console;
 
 use VendingMachine\Domain\Model\VendingMachine;
+use VendingMachine\Infrastructure\Console\Command\AddCoinsCommand;
+use VendingMachine\Infrastructure\Console\Command\AddStockCommand;
 use VendingMachine\Infrastructure\Console\Command\BuyItemCommand;
 use VendingMachine\Infrastructure\Console\Command\ConsoleCommand;
+use VendingMachine\Infrastructure\Console\Command\EnterServiceModeCommand;
+use VendingMachine\Infrastructure\Console\Command\ExitServiceCommand;
+use VendingMachine\Infrastructure\Console\Command\HelpCommand;
 use VendingMachine\Infrastructure\Console\Command\InsertCoinCommand;
 use VendingMachine\Infrastructure\Console\Command\ReturnCoinCommand;
-use VendingMachine\Infrastructure\Console\Command\ServiceCommand;
-use VendingMachine\Infrastructure\Console\Command\HelpCommand;
 use VendingMachine\Infrastructure\Console\Dictionary\CommandName;
 
 class CommandLoop
@@ -23,8 +26,11 @@ class CommandLoop
             CommandName::INSERT->value => new InsertCoinCommand(),
             CommandName::GET->value => new BuyItemCommand(),
             CommandName::RETURN_COIN->value => new ReturnCoinCommand(),
-            CommandName::SERVICE->value => new ServiceCommand(),
+            CommandName::SERVICE->value => new EnterServiceModeCommand(),
             CommandName::HELP->value => new HelpCommand(),
+            CommandName::STOCK->value => new AddStockCommand(),
+            CommandName::COINS->value => new AddCoinsCommand(),
+            CommandName::EXIT_SERVICE->value => new ExitServiceCommand(),
         ];
     }
 
@@ -100,10 +106,17 @@ class CommandLoop
         $enumCase = CommandName::tryFrom($commandName);
 
         return match ($enumCase) {
+                // NORMAL COMMANDS
             CommandName::INSERT => $this->commands[CommandName::INSERT->value],
             CommandName::GET => $this->commands[CommandName::GET->value],
             CommandName::RETURN_COIN => $this->commands[CommandName::RETURN_COIN->value],
+                // SERVICE COMMANDS
+            CommandName::STOCK => $this->commands[CommandName::STOCK->value],
+            CommandName::COINS => $this->commands[CommandName::COINS->value],
+                // CHANGE MODE COMMANDS
             CommandName::SERVICE => $this->commands[CommandName::SERVICE->value],
+            CommandName::EXIT_SERVICE => $this->commands[CommandName::EXIT_SERVICE->value],
+                // HELP COMMAND
             CommandName::HELP => $this->commands[CommandName::HELP->value],
             default => null,
         };
